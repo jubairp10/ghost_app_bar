@@ -1,17 +1,17 @@
 name: ghost_app_bar
 description: >-
-  Transparent collapsing app bar with an iOS-style large title that fades as
-  you scroll. Content dissolves into the status bar with no seam. Theme-aware,
-  no dependencies.
-version: 0.2.2
+  Invisible collapsing app bar with an iOS-style large title, frosted-glass
+  blur, sticky search, hide-on-scroll and pull-to-refresh. Theme-aware, no
+  dependencies.
+version: 0.3.0
 repository: https://github.com/jubairp10/ghost_app_bar
 issue_tracker: https://github.com/jubairp10/ghost_app_bar/issues
 topics:
   - appbar
-  - ui
   - widget
   - animation
   - scroll
+  - blur
 
 environment:
   sdk: ^3.5.0

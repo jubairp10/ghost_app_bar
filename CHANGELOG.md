@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.3.0
+
+### New
+
+- **Frosted-glass mode.** `scrimStyle: GhostScrimStyle.blur` blurs and tints
+  the content behind the bar (iOS style); `blurSigma` sets the strength. The
+  gradient stays the default.
+- **Sticky `bottom`.** Pass a `PreferredSizeWidget` (search field, tabs,
+  chips). It sits under the large title, then sticks to the bar, and the
+  scrim covers it once stuck.
+- **Pull-to-refresh** via `onRefresh`.
+- **`centerTitle`** centers the compact title in the bar.
+- **`hideOnScroll`** slides the bar away while scrolling down and brings it
+  back after a deliberate scroll up.
+- The example app now has three demos: Library, Gallery and Inbox.
+
+### Fixes
+
+- The compact title no longer receives taps or reaches screen readers while
+  it is hidden.
+- Restored full pub points: the `package:flutter/material.dart` import is
+  deprecated as of Flutter 3.47, but `package:material_ui` has its own
+  `Theme` class, so switching would break theme lookups in apps still on
+  `flutter/material`. The import stays, with the lint suppressed and the
+  reason documented.
+- The bar row is now exactly `barHeight` tall and vertically centered.
+- Named the internal fade constants instead of magic numbers.
+
 ## 0.2.2
 
 - Trim the package description to 168 characters. pub.dev caps it at 180 and

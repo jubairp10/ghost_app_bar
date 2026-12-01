@@ -21,9 +21,7 @@ pubspec.lock
 *.swp
 
 # Screenshots — the README loads these from GitHub instead.
-screenshot_light.png
-screenshot_top.png
-screenshot_collapsed.png
+screenshot_*.png
 
 # The example's generated platform scaffolding. Publishing it would add
 # tens of megabytes of icons and build files for no benefit — anyone

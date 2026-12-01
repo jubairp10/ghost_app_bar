@@ -1,23 +1,26 @@
 # ghost_app_bar
 
 An **invisible app bar** scaffold for Flutter. The bar has no background —
-content scrolls behind it and dissolves into a soft gradient scrim that also
-covers the status bar, with no visible seam. A large title fades out as you
-scroll while a compact title fades into the bar (WhatsApp / iOS
-large-title style).
+content scrolls behind it and dissolves into a soft gradient (or frosted-glass
+blur) that also covers the status bar, with no visible seam. A large title
+fades out as you scroll while a compact title fades into the bar (WhatsApp /
+iOS large-title style).
 
-Works on all renderers: plain gradient paint, no `ShaderMask`.
-
-| Expanded | Collapsed | Dark |
-|---|---|---|
-| ![Expanded](https://raw.githubusercontent.com/jubairp10/ghost_app_bar/main/screenshot_light.png) | ![Collapsed](https://raw.githubusercontent.com/jubairp10/ghost_app_bar/main/screenshot_collapsed.png) | ![Dark theme](https://raw.githubusercontent.com/jubairp10/ghost_app_bar/main/screenshot_top.png) |
+| Gradient | Frosted blur | Sticky search | Search stuck | Dark |
+|---|---|---|---|---|
+| ![Library demo, gradient scrim](https://raw.githubusercontent.com/jubairp10/ghost_app_bar/main/screenshot_library.png) | ![Gallery demo, frosted-glass blur with a centered title](https://raw.githubusercontent.com/jubairp10/ghost_app_bar/main/screenshot_gallery_blur.png) | ![Inbox demo, search field under the large title](https://raw.githubusercontent.com/jubairp10/ghost_app_bar/main/screenshot_inbox.png) | ![Inbox demo, search field stuck under the bar](https://raw.githubusercontent.com/jubairp10/ghost_app_bar/main/screenshot_inbox_sticky.png) | ![Library demo collapsed in dark mode](https://raw.githubusercontent.com/jubairp10/ghost_app_bar/main/screenshot_dark.png) |
 
 ## Features
 
 - Transparent floating bar with `leading` and `actions` slots
-- Gradient scrim covering the status bar — no seam between bar and content
+- Two scrim styles: a soft **gradient** (default) or **frosted-glass blur**
 - Large title that scrolls away and fades out
-- Compact title that fades into the bar past a configurable offset
+- Compact title that fades into the bar past a configurable offset —
+  left-aligned or **centered**
+- A **sticky `bottom`** (search field, tabs, chips) that sits under the large
+  title and sticks to the bar
+- **Pull-to-refresh** with `onRefresh`
+- **Hide on scroll**: the bar slides away going down and returns going up
 - Theme-aware: readable in light and dark mode with no colors passed
 - Put **any widget** in the bar — subtitles, avatars, search fields, tabs
 - Sliver-based content, or a plain `children` list via the convenience
@@ -46,6 +49,38 @@ Scaffold(
 Colors come from the ambient `Theme`, so this is readable in light and dark
 mode without passing any. Override `scrimColor`, `largeTitleStyle`, or
 `compactTitleStyle` when you want something specific.
+
+### Frosted glass, centered title, hide on scroll
+
+```dart
+GhostAppBarScaffold(
+  title: 'Gallery',
+  scrimStyle: GhostScrimStyle.blur,
+  centerTitle: true,
+  hideOnScroll: true,
+  slivers: [SliverGrid(...)],
+)
+```
+
+### Sticky search and pull-to-refresh
+
+```dart
+GhostAppBarScaffold.children(
+  title: 'Inbox',
+  onRefresh: () async => await loadMail(),
+  bottom: const PreferredSize(
+    preferredSize: Size.fromHeight(68),
+    child: Padding(
+      padding: EdgeInsets.fromLTRB(16, 4, 16, 8),
+      child: SearchBar(hintText: 'Search mail'),
+    ),
+  ),
+  children: [...],
+)
+```
+
+The `bottom` widget starts under the large title and sticks to the bar once it
+scrolls up to it.
 
 ### Custom bar content
 
@@ -87,6 +122,12 @@ default constructor with `slivers`.
 | `title` | — | Text for both titles; optional if you pass both widgets below |
 | `largeTitle` | from `title` | Any widget for the expanded header |
 | `compactTitle` | from `title` | Any widget for the collapsed bar |
+| `centerTitle` | `false` | Center the compact title in the bar |
+| `bottom` | — | `PreferredSizeWidget` that sticks under the bar |
+| `onRefresh` | — | Enables pull-to-refresh |
+| `hideOnScroll` | `false` | Slide the bar away while scrolling down |
+| `scrimStyle` | `gradient` | `GhostScrimStyle.gradient` or `GhostScrimStyle.blur` |
+| `blurSigma` | `16` | Blur strength for the blur style |
 | `controller` | internal | Optional external `ScrollController` |
 | `collapseOffset` | `30` | Scroll offset (px) after which the compact title shows |
 | `scrimColor` | theme | Color the content dissolves into — defaults to the scaffold background |
@@ -94,6 +135,12 @@ default constructor with `slivers`.
 | `barHeight` | `64` | Bar row height, excluding status bar |
 | `horizontalPadding` | `20` | Padding for bar and large title |
 | `bottomPadding` | `120` | Space at the bottom of the scroll view |
+
+## Example
+
+The [example app](example/lib/main.dart) has three tabs — **Library**
+(gradient, custom titles, light/dark toggle), **Gallery** (blur, centered
+title, hide on scroll) and **Inbox** (sticky search, pull-to-refresh).
 
 ## License
 
